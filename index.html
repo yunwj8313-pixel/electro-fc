@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070d19" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="일렉트로 FC" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>일렉트로 FC | 9급 통신직 기초전자이론 × 베스트 11</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 상단 HUD -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">⚡</div>
+        <div>
+          <h1>일렉트로 FC</h1>
+          <small>9급 통신직 기초전자이론 × 4-3-3 베스트 11</small>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <button id="btnInstallPwa" class="btn btn-primary btn-sm" style="display:none;">📲 앱 설치</button>
+        <div id="hudStreak" class="stat-pill streak" title="연속 학습 일수">🔥 0일</div>
+        <div id="hudHearts" class="stat-pill hearts" title="남은 하트 (오답 복습으로 회복)">❤️ 5/5</div>
+        <div id="hudCoins" class="stat-pill coins" title="이적 자금">🪙 0</div>
+        <div id="hudTickets" class="stat-pill tickets" title="스카우트 티켓">🎟️ 0</div>
+      </div>
+    </div>
+
+    <div class="progress-bar-wrap">
+      <div class="lecture-selector">
+        <span>📚 내 현재 진도:</span>
+        <select id="lectureSelect" aria-label="현재 수강 중인 강의 진도 선택"></select>
+      </div>
+
+      <nav class="nav-tabs" role="tablist">
+        <button class="nav-btn active" data-tab="train">⚽ 오늘의 훈련</button>
+        <button class="nav-btn" data-tab="squad">🏟️ 베스트 11</button>
+        <button class="nav-btn" data-tab="scout">🎴 선수 영입</button>
+        <button class="nav-btn" data-tab="notes">📖 공식·오답</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ================= 탭 1: 오늘의 훈련 ================= -->
+    <section id="tab-train" class="tab-panel active">
+      <div class="hero-grid">
+        <div class="mission-card daily">
+          <div>
+            <span id="dailyStatusBadge" class="badge badge-green">🔥 데일리 루틴 미완료</span>
+            <h2>오늘의 데일리 훈련 (6문제)</h2>
+            <p id="dailyDesc">현재 진도(1~7강) 범위에서 OX 퀴즈 + 직접 수치 계산 문제가 출제됩니다. 완료 시 <strong>스카우트 티켓 1장 + 120코인 + 스트릭 +1</strong>!</p>
+          </div>
+          <button id="btnStartDaily" class="btn btn-primary">⚽ 데일리 훈련 시작</button>
+        </div>
+
+        <div class="mission-card exam">
+          <div>
+            <span class="badge badge-blue">🏆 9급 공무원 실전</span>
+            <h2>9급 기출유형 실전 매치</h2>
+            <p>내 현재 진도 이해도 선에서 <strong>실제 9급 통신직 단골 기출유형</strong>만 엄선해 6문제를 풉니다. 완료 시 <strong>140코인</strong> 획득!</p>
+          </div>
+          <button id="btnStartExam" class="btn btn-blue">🏆 9급 기출 매치 도전</button>
+        </div>
+
+        <div class="mission-card clinic">
+          <div>
+            <span id="wrongCountBadge" class="badge badge-rose">🔁 미정복 오답 0개</span>
+            <h2>오답 클리닉 (완전 정복)</h2>
+            <p>틀린 문제는 <strong>2회 연속 정답</strong>을 맞혀야 졸업합니다. 오답을 정복하면 <strong>하트 ❤️ 전체 회복 + 코인 보너스</strong>!</p>
+          </div>
+          <button id="btnStartClinic" class="btn btn-rose">🩹 오답 클리닉 시작</button>
+        </div>
+      </div>
+
+      <div id="roadmapContainer"></div>
+    </section>
+
+    <!-- ================= 탭 2: 베스트 11 (4-3-3) ================= -->
+    <section id="tab-squad" class="tab-panel">
+      <div class="card">
+        <div class="squad-header">
+          <div>
+            <h2 style="margin:0 0 4px;">🏟️ 나만의 베스트 11 (4-3-3)</h2>
+            <small style="color:var(--muted);">포지션 카드를 클릭해 보유 중인 다른 선수로 교체할 수 있습니다. 매일 훈련하면 컨디션이 최상(↑)으로 유지됩니다!</small>
+          </div>
+          <div class="squad-metrics">
+            <div class="metric-box">
+              <span>완성도</span>
+              <strong id="squadFilled">0 / 11</strong>
+            </div>
+            <div class="metric-box">
+              <span>팀 OVR</span>
+              <strong id="squadOvr">0</strong>
+            </div>
+            <div class="metric-box">
+              <span>팀 컨디션</span>
+              <strong id="squadCondLabel" style="font-size:15px;">최상 ↑</strong>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+          <button id="btnAutoSquad" class="btn btn-ghost btn-sm">✨ 최강 베스트 11 자동 배치</button>
+          <button id="btnCondRecover" class="btn btn-primary btn-sm" style="display:none;">⚡ 컨디션 회복 미니복습 (3문제)</button>
+        </div>
+
+        <div id="pitchContainer" class="pitch"></div>
+      </div>
+    </section>
+
+    <!-- ================= 탭 3: 선수 영입 (가챠) ================= -->
+    <section id="tab-scout" class="tab-panel">
+      <div class="pack-grid">
+        <div class="pack-card standard">
+          <div class="pack-icon">📦</div>
+          <div>
+            <span class="badge badge-blue">전체 190명 풀</span>
+            <h3 style="margin:6px 0 4px;">월드 스카우트 팩</h3>
+            <p class="pack-odds">RARE 46% · GOLD 34% · WC 15% · ICON 5%<br/>중복 영입 시 자동 강화(+1) & OVR 상승!</p>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:7px;">
+            <button id="btnPackTicket" class="btn btn-primary">🎟️ 티켓 1장으로 뽑기</button>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+              <button id="btnPackCoin" class="btn btn-ghost btn-sm">🪙 100코인 (1회)</button>
+              <button id="btnPackMulti5" class="btn btn-blue btn-sm">✨ 450코인 (5연뽑)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pack-card position">
+          <div class="pack-icon">🌍</div>
+          <div>
+            <span class="badge badge-green">5대 리그 저격</span>
+            <h3 style="margin:6px 0 4px;">유럽 5대 리그 팩</h3>
+            <p class="pack-odds">원하는 리그 현역 스타 확정 영입! (150🪙)<br/>WC 22% · GOLD 48% · RARE 30%</p>
+          </div>
+          <div class="league-pack-grid">
+            <button class="btn btn-ghost btn-sm league-pack-btn" data-league="PL">🦁 PL<br/>150🪙</button>
+            <button class="btn btn-ghost btn-sm league-pack-btn" data-league="LALIGA">🇪🇸 라리가<br/>150🪙</button>
+            <button class="btn btn-ghost btn-sm league-pack-btn" data-league="SERIEA">🇮🇹 세리에A<br/>150🪙</button>
+            <button class="btn btn-ghost btn-sm league-pack-btn" data-league="BUNDES">🇩🇪 분데스<br/>150🪙</button>
+            <button class="btn btn-ghost btn-sm league-pack-btn" data-league="LIGUE1">🇫🇷 리그1<br/>150🪙</button>
+            <button class="btn btn-ghost btn-sm pos-pack-btn" data-role="FW">🎯 FW 저격<br/>160🪙</button>
+          </div>
+        </div>
+
+        <div class="pack-card legend">
+          <div class="pack-icon">👑</div>
+          <div>
+            <span class="badge badge-amber">FC 27 아이콘 · 레전드</span>
+            <h3 style="margin:6px 0 4px;">아이콘 레전드 팩</h3>
+            <p class="pack-odds">GOLD 이상 확정! WC 45% · <strong>ICON 레전드 25%</strong><br/>펠레·메시·호날두·지단·R9·말디니·차범근!</p>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:7px;">
+            <button id="btnPackLegend" class="btn btn-amber">👑 280 코인으로 영입</button>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+              <button class="btn btn-ghost btn-sm pos-pack-btn" data-role="MF">🎯 미드필더 (160🪙)</button>
+              <button class="btn btn-ghost btn-sm pos-pack-btn" data-role="DEFGK">🎯 수비/GK (160🪙)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h3 style="margin:0;">🎽 락커룸 & 190명 전체 선수 도감</h3>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span id="collectionCount" class="badge badge-purple">0 / 190명 수집</span>
+            <button id="btnToggleDex" class="btn btn-ghost btn-sm">📖 전체 도감 보기</button>
+          </div>
+        </div>
+        <div id="leagueFilterBar" class="filter-bar"></div>
+        <div id="rosterContainer" class="roster-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= 탭 4: 공식 & 오답노트 ================= -->
+    <section id="tab-notes" class="tab-panel">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <div>
+            <h3 style="margin:0;">🩹 미정복 오답노트 (2회 연속 정답 시 졸업)</h3>
+            <small style="color:var(--muted);">틀린 문제는 자동으로 다음 데일리 훈련과 기출 매치에 반복 출제됩니다.</small>
+          </div>
+          <button id="btnNotesClinic" class="btn btn-rose btn-sm">🔁 오답 바로 풀기</button>
+        </div>
+        <div id="wrongListContainer"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 12px;">📐 1~18강 핵심 공식 치트시트</h3>
+        <div id="formulaCheatSheet"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 8px;">💾 학습 데이터 백업 / 복원</h3>
+        <p style="margin:0 0 12px; font-size:13px; color:var(--muted);">브라우저에 자동 저장되며, JSON으로 백업해 다른 PC나 스마트폰으로 옮길 수 있습니다.</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="btnExportData" class="btn btn-ghost btn-sm">⬇️ 백업 파일 저장</button>
+          <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
+            ⬆️ 백업 불러오기
+            <input id="inputImportData" type="file" accept=".json" style="display:none;" />
+          </label>
+          <button id="btnResetData" class="btn btn-ghost btn-sm" style="color:#fda4af;">🗑️ 데이터 초기화</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 범용 모달 (퀴즈 / 개념복습 / 선수 뽑기 / 교체) -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div id="modalBox" class="modal-box"></div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="players.js"></script>
+  <script src="player-photos.js"></script>
+  <script src="data.js"></script>
+  <script src="quiz-engine.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

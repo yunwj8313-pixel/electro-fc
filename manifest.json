@@ -1,0 +1,33 @@
+{
+  "id": "./",
+  "name": "일렉트로 FC - 9급 통신직 기초전자이론",
+  "short_name": "일렉트로 FC",
+  "description": "9급 통신직 기초전자이론을 매일 OX·계산 퀴즈로 공부하고 190명 레전드·유럽 5대 리그 선수로 나만의 4-3-3 베스트 11을 완성하는 학습 게임",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070d19",
+  "theme_color": "#070d19",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
